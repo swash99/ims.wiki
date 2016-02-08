@@ -41,4 +41,4 @@ The more significant version number component can be an umbrella for less signif
 A new git branch should be created for each version release. All commits related to issues scheduled for that release will be made in the branch at the end of which the branch will be rebased to master and deleted. 
 
 ### Tags
-Each version should be marked by an [annotated tag](https://git-scm.com/book/en/v2/Git-Basics-Tagging) in the git repository. The tag details should contain a small summary of the major changes included in the release.
+On completion and rebase of a release branch, master branch should be marked by an [annotated tag](https://git-scm.com/book/en/v2/Git-Basics-Tagging) in the git repository. The tag should be named after the release version (e.g. v2.0.1) and its details should contain a small summary of the major changes included in the release.
