@@ -19,7 +19,7 @@ The different version components are incremented when:
 **[maintenance]:** bugs fixes or internal refactoring -- not visible to end user.
 
 
-When a more significant version number component is incremented, it resets the less significant components. Examples:
+When a more significant version number component is incremented, it resets the less significant components to 0. Examples:
 
 | Old Version  | New Version  | 
 | ------------- | ------------- |
