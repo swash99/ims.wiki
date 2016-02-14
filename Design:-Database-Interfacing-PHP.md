@@ -26,31 +26,43 @@ The PHP code interacting with individual tables will be designed in an inheritan
 ### Base Class
 The base class will contain the connection variables for the database and a method to perform a query and return its result.
 
-class DatabaseTable {
-    # Database connection parameters
-    private $servername = "servername";
-    private $username = "username";
-    private $password = "password";
-    private $dbname = "database_name";
+    class DatabaseTable {
+        # Database connection parameters
+        private $servername = "servername";
+        private $username = "username";
+        private $password = "password";
+        private $dbname = "database_name";
 
-    # Handles connection
-    private $conn = null;
+        # Handles connection
+        private $conn = null;
 
-    # Method to be used for querying by derived classes
-    final protected function query($sql) {
-        if ($conn == null) {
-            $conn = new mysqli($servername, $username, $password, $dbname);
-            if($conn->connect_error){
-                die("Connection failed: " .$conn->connect_error);
+        # Method to be used for querying by derived classes
+        final protected function query($sql) {
+            if ($conn == null) {
+                $conn = new mysqli($servername, $username, $password, $dbname);
+                if($conn->connect_error){
+                    die("Connection failed: " .$conn->connect_error);
+                }
             }
-        }
 
-        return $conn->query($sql);
+            return $conn->query($sql);
+        }
     }
-}
 
 ### Database Table Class
- 
+Each class used to interact with a database table will inherit from the base class. The methods should be made static so an instantiated object is not needed to access them.
+
+    class UserTable extends DatabaseTable {
+        static public function add_new_user($username, $password) {
+            $sql = "query to add new user...";
+            # Call the base class query() method
+            $result = query($sql);
+        }
+    }
+
+**Usage:**
+
+    UserTable::add_new_user("user", "password);
 
 ## Error Handling
 ***To be written***
