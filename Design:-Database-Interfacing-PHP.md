@@ -1,0 +1,56 @@
+# Overview
+The goal of this page is to detail the high-level architecture and component-level design of PHP library layout, specifically interfacing with the database. The existing PHP code will be refactored to conform to this design and it should largely be a matter of moving things around a bit. 
+
+# Background Knowledge
+Some background knowledge would be helpful in understanding and implementing this wiki content. It is recommended to read the following:
+
+* [Code Refactoring](https://en.wikipedia.org/wiki/Code_refactoring)
+* [Object-oriented Design](https://en.wikipedia.org/wiki/Object-oriented_programming)
+* [PHP Object-oriented Programming](http://php.net/manual/en/language.oop5.php)  
+
+
+# Design
+Component-level PHP design is detailed here.
+
+## Location
+The database specific PHP libraries should be pulled out into a separate folder called **database**(?). Folder name is subject to change if a better one is decided upon. The database schema file should also be moved into this folder so all database related files are located in one place.
+
+## Class Hierarchy
+The PHP code interacting with individual tables will be designed in an inheritance class model.
+
+### Naming Convention
+* Each class will be named according to the table it is responsible for querying.
+* Capitalized first letter for each word in class name. Example:  UserTable
+* Each class will be in a separate file. The file name will contain the same words as the class name, except in lowercase and separated by underscores. Example: user_table.php
+
+### Base Class
+The base class will contain the connection variables for the database and a method to perform a query and return its result.
+
+class DatabaseTable {
+    # Database connection parameters
+    private $servername = "servername";
+    private $username = "username";
+    private $password = "password";
+    private $dbname = "database_name";
+
+    # Handles connection
+    private $conn = null;
+
+    # Method to be used for querying by derived classes
+    final protected function query($sql) {
+        if ($conn == null) {
+            $conn = new mysqli($servername, $username, $password, $dbname);
+            if($conn->connect_error){
+                die("Connection failed: " .$conn->connect_error);
+            }
+        }
+
+        return $conn->query($sql);
+    }
+}
+
+### Database Table Class
+ 
+
+## Error Handling
+***To be written***
