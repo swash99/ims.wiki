@@ -38,11 +38,11 @@ The base class will contain the connection variables for the database and a meth
 
         # Method to be used for querying by derived classes
         final protected static function query($sql) {
-            if (DatabaseTable::$conn == null) {
-                DatabaseTable::$conn = new mysqli(DatabaseTable::$servername, DatabaseTable::$username,
-                                                  DatabaseTable::$password, DatabaseTable::$dbname);
-                if(DatabaseTable::$conn->connect_error){
-                    die("Connection failed: " .DatabaseTable::$conn->connect_error);
+            if (self::$conn == null) {
+                self::$conn = new mysqli(self::$servername, DatabaseTable::$username,
+                                                  self::$password, self::$dbname);
+                if(self::$conn->connect_error){
+                    die("Connection failed: " .self::$conn->connect_error);
                 }
             }
 
@@ -54,16 +54,10 @@ The base class will contain the connection variables for the database and a meth
 Each class used to interact with a database table will inherit from the base class. The methods should be made static so an instantiated object is not needed to access them.
 
     class UserTable extends DatabaseTable {
-        # Used to make the query($sql) call simpler otherwise
-        # you will keep having to use parent::query($sql)
-        private function query($sql) {
-            return parent::query($sql);
-        }
-
         static public function add_new_user($username, $password) {
             $sql = "query to add new user...";
             # Call the UserTable query() method
-            $result = query($sql);
+            $result = parent::query($sql);
         }
     }
 
