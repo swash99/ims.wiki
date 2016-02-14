@@ -66,4 +66,4 @@ Each class used to interact with a database table will inherit from the base cla
     UserTable::add_new_user("user", "password");
 
 ### Error Handling
-[PHP Exceptions](http://php.net/manual/en/language.exceptions.php) should be used where an error message needs to be returned instead of a simple true/false boolean value. Use try/catch blocks when a function which can possibly throw an exception is called and handle errors appropriately in the local context of where the function call.
+[PHP Exceptions](http://php.net/manual/en/language.exceptions.php) should be used where an error message needs to be returned instead of a simple true/false boolean value. Use try/catch blocks when a function which can possibly throw an exception is called and handle errors appropriately in the local context of the function call.
