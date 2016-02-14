@@ -40,7 +40,7 @@ The base class will contain the connection variables for the database and a meth
         final protected static function query($sql) {
             if (self::$conn == null) {
                 self::$conn = new mysqli(self::$servername, DatabaseTable::$username,
-                                                  self::$password, self::$dbname);
+                                         self::$password, self::$dbname);
                 if(self::$conn->connect_error){
                     die("Connection failed: " .self::$conn->connect_error);
                 }
