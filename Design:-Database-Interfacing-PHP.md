@@ -56,7 +56,7 @@ Each class used to interact with a database table will inherit from the base cla
     class UserTable extends DatabaseTable {
         static public function add_new_user($username, $password) {
             $sql = "query to add new user...";
-            # Call the UserTable query() method
+            # Call the base class query() method
             $result = parent::query($sql);
         }
     }
