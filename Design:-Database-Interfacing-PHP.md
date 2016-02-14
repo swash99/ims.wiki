@@ -28,16 +28,16 @@ The base class will contain the connection variables for the database and a meth
 
     class DatabaseTable {
         # Database connection parameters
-        private $servername = "servername";
-        private $username = "username";
-        private $password = "password";
-        private $dbname = "database_name";
+        private static $servername = "servername";
+        private static $username = "username";
+        private static $password = "password";
+        private static $dbname = "database_name";
 
         # Handles connection
-        private $conn = null;
+        private static $conn = null;
 
         # Method to be used for querying by derived classes
-        final protected function query($sql) {
+        final protected static function query($sql) {
             if ($conn == null) {
                 $conn = new mysqli($servername, $username, $password, $dbname);
                 if($conn->connect_error){
