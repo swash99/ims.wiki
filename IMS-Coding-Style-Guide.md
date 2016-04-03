@@ -14,12 +14,23 @@ For attribute values use double quotation marks.
 
 `<a href="/ims/login.com" class="main_link">Home<a/>`
 
-# PHP
 
+**Fill out:**
+
+**- Spacing/indentation requirements**
+
+# PHP
+**Fill out:**
+- Spacing/indentation requirements (use only spaces, how many spaces between functions/braces/brackets etc)
+- Naming conventions: Variables, Classes, Functions etc
+- Documentation requirements: Appropriate links to PhpDoc doc requirements and any other information as needed
 
 # Javascript
-
+Fill out:
+- Spacing/indentation requirements (use only spaces, how many spaces between functions/braces/brackets etc)
+- Naming conventions: Variables, Classes, Functions etc
 
 # CSS
-
-
+Fill out:
+- Spacing/indentation requirements
+- Naming conventions
