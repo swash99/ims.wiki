@@ -22,7 +22,7 @@ For attribute values use double quotation marks.
 # PHP
 **Fill out:**
 - Spacing/indentation requirements (use only spaces, how many spaces between functions/braces/brackets etc)
-- Naming conventions: Variables, Classes, Functions etc
+- Naming conventions: Variables, Classes, Functions, Files etc
 - Documentation requirements: Appropriate links to PhpDoc doc requirements and any other information as needed
 
 # Javascript
